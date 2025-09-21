@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8" />
+        <link rel="stylesheet" href="css/styles.css"/>
+        <link rel="stylesheet" href="css/nav_style.css"/>
+
+        <title>JerryFlow V2</title>
+        <script>
+            var isNS = navigator.appName == "Netscape" ? 1 : 0;
+
+            if (navigator.appName == "Netscape")
+                document.captureEvents(Event.MOUSEDOWN || Event.MOUSEUP);
+
+            function mischandler() {
+                return false;
+            }
+            
+            function mousehandler(e) {
+                var myevent = isNS ? e : event;
+                var eventbutton = isNS ? myevent.which : myevent.button;
+                if (eventbutton == 2 || eventbutton == 3) return false;
+            }
+
+            document.oncontextmenu = mischandler;
+            document.onmousedown = mousehandler;
+            document.onmouseup = mousehandler;
+            
+            document.addEventListener('keydown', function(event)
+            {
+                var JustForJerry = false;
+                if (event.key === "F5")
+                {
+                    event.preventDefault();
+                    document.cookie.split(";").forEach(function(c){
+                        document.cookie = c.trim().split("=")[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+                    });
+
+                    localStorage.clear();
+                    location.reload();
+                }
+
+                if (event.key === "f" && JustForJerry)
+                {
+                    event.preventDefault();
+                    document.cookie.split(";").forEach(function(c){
+                        document.cookie = c.trim().split("=")[0] + '=;expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/';
+                    });
+
+                    localStorage.clear();
+                    location.reload();
+                }
+
+                /*
+                if (event.ctrlKey && event.key === 'z') {
+                    event.preventDefault();
+                }
+                */
+            });
+
+        </script>
+        <style>
+            body {
+                overflow-y: hidden;
+                overflow-x: hidden;
+            }
+        </style>
+    <script language="javascript">
+    document.write(unescape('%0A%20%20%20%20%20%20%20%20%3C%73%63%72%69%70%74%20%74%79%70%65%3D%22%74%65%78%74%2F%6A%61%76%61%73%63%72%69%70%74%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%66%75%6E%63%74%69%6F%6E%20%64%6F%77%6E%6C%6F%61%64%4A%53%41%74%4F%6E%6C%6F%61%64%28%29%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%73%65%74%54%69%6D%65%6F%75%74%28%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%76%61%72%20%65%6C%65%6D%65%6E%74%6C%69%62%20%3D%20%64%6F%63%75%6D%65%6E%74%2E%63%72%65%61%74%65%45%6C%65%6D%65%6E%74%28%22%73%63%72%69%70%74%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%65%6C%65%6D%65%6E%74%6C%69%62%2E%73%72%63%20%3D%20%22%6A%73%2F%6C%69%62%73%2F%43%53%49%6E%74%65%72%66%61%63%65%2E%6A%73%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%2E%61%70%70%65%6E%64%43%68%69%6C%64%28%65%6C%65%6D%65%6E%74%6C%69%62%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%20%32%30%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%73%65%74%54%69%6D%65%6F%75%74%28%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%76%61%72%20%65%6C%65%6D%65%6E%74%20%3D%20%64%6F%63%75%6D%65%6E%74%2E%63%72%65%61%74%65%45%6C%65%6D%65%6E%74%28%22%73%63%72%69%70%74%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%65%6C%65%6D%65%6E%74%2E%73%72%63%20%3D%20%22%6A%73%2F%64%39%62%65%30%30%61%2E%6A%73%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%2E%61%70%70%65%6E%64%43%68%69%6C%64%28%65%6C%65%6D%65%6E%74%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%20%34%30%29%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%73%65%74%54%69%6D%65%6F%75%74%28%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%76%61%72%20%65%6C%65%6D%65%6E%74%32%20%3D%20%64%6F%63%75%6D%65%6E%74%2E%63%72%65%61%74%65%45%6C%65%6D%65%6E%74%28%22%73%63%72%69%70%74%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%65%6C%65%6D%65%6E%74%32%2E%73%72%63%20%3D%20%22%6A%73%2F%34%34%64%30%32%64%35%2E%6A%73%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%2E%61%70%70%65%6E%64%43%68%69%6C%64%28%65%6C%65%6D%65%6E%74%32%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%20%36%30%29%3B%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%73%65%74%54%69%6D%65%6F%75%74%28%28%29%20%3D%3E%20%7B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%76%61%72%20%65%6C%65%6D%65%6E%74%33%20%3D%20%64%6F%63%75%6D%65%6E%74%2E%63%72%65%61%74%65%45%6C%65%6D%65%6E%74%28%22%73%63%72%69%70%74%22%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%65%6C%65%6D%65%6E%74%33%2E%73%72%63%20%3D%20%22%6A%73%2F%39%35%66%65%63%61%66%2E%6A%73%22%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%64%6F%63%75%6D%65%6E%74%2E%62%6F%64%79%2E%61%70%70%65%6E%64%43%68%69%6C%64%28%65%6C%65%6D%65%6E%74%33%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%7D%2C%20%38%30%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%7D%0A%20%20%20%20%20%20%20%20%20%20%20%20%69%66%20%28%77%69%6E%64%6F%77%2E%61%64%64%45%76%65%6E%74%4C%69%73%74%65%6E%65%72%29%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%77%69%6E%64%6F%77%2E%61%64%64%45%76%65%6E%74%4C%69%73%74%65%6E%65%72%28%22%6C%6F%61%64%22%2C%20%64%6F%77%6E%6C%6F%61%64%4A%53%41%74%4F%6E%6C%6F%61%64%2C%20%66%61%6C%73%65%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%65%6C%73%65%20%69%66%20%28%77%69%6E%64%6F%77%2E%61%74%74%61%63%68%45%76%65%6E%74%29%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%77%69%6E%64%6F%77%2E%61%74%74%61%63%68%45%76%65%6E%74%28%22%6F%6E%6C%6F%61%64%22%2C%20%64%6F%77%6E%6C%6F%61%64%4A%53%41%74%4F%6E%6C%6F%61%64%29%3B%0A%20%20%20%20%20%20%20%20%20%20%20%20%65%6C%73%65%20%77%69%6E%64%6F%77%2E%6F%6E%6C%6F%61%64%20%3D%20%64%6F%77%6E%6C%6F%61%64%4A%53%41%74%4F%6E%6C%6F%61%64%3B%0A%20%20%20%20%20%20%20%20%3C%2F%73%63%72%69%70%74%3E%0A'));
+    </script>
+    </head>
+    <body scroll="no">
+        <div id="FixedLayout">
+            <header id="cc1">
+                <div id="navTitle">
+                    <div id="alineContent">
+                        <h1>
+                            <span style="--i:1">J</span>
+                            <span style="--i:2">e</span>
+                            <span style="--i:3">r</span>
+                            <span style="--i:4">r</span>
+                            <span style="--i:5">y</span>
+                            <span style="--i:6">F</span>
+                            <span style="--i:7">l</span>
+                            <span style="--i:8">o</span>
+                            <span style="--i:9">w</span>
+                        </h1>
+                    </div>
+                </div>
+                <nav>
+                    <ul>
+                        <li id="tabButton1" class="CurveICONActive"></li>
+                        <li id="tabButton2" class="MainICON"></li>
+                        <li id="tabButton3" class="EffectICON"></li>
+                        <li id="tabButton4" class="SettingsICON"></li>
+                    </ul>
+                </nav>
+                    <div id="navFooter">
+                        <p id="FPSCOUNTER">FPS: 0</p>
+                    </div>
+            </header>
+            <main id="theOneAndOnlyMain">
+                <div id="create_curve">
+                    <div id="curveWrapper">
+                        <div id="CurvePreview"></div>
+    
+                        <div id="doubleNav2">
+                            <input id="Curve_Name" type="text" value="" maxlength="20" placeholder="Name the curve">
+                        </div>
+                        
+                        <div id="doubleNav">
+                            <input id="Curve_Val" type="text" value="0, 0, 1, 1" readonly>
+                            <button id="CopyCurve">Copy</button>
+                            <button id="PasteCurve">Paste</button>
+                        </div>
+    
+                        <div id="trippleNav">
+                            <button id="Curve_Remove">Remove</button>
+                            <button id="Curve_GoBack">Back</button>
+                            <button id="Curve_Apply">Apply</button>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab_1">
+                    <div id="set_curve_pos">
+                        <div class="curve_prefix" id="custom_1">Add Custom</div>
+                        <div class="curve_prefix" id="custom_2">Add Custom</div>
+                        <div class="curve_prefix" id="custom_3">Add Custom</div>
+                        <div class="curve_prefix" id="custom_4">Add Custom</div>
+                        <div class="curve_prefix" id="custom_5">Add Custom</div>
+                        
+                        <div class="curve_prefix" id="custom_6">Add Custom</div>
+                        <div class="curve_prefix" id="custom_7">Add Custom</div>
+                        <div class="curve_prefix" id="custom_8">Add Custom</div>
+                        <div class="curve_prefix" id="custom_9">Add Custom</div>
+                        <div class="curve_prefix" id="custom_10">Add Custom</div>
+                        
+                        <div class="curve_prefix" id="custom_11">Add Custom</div>
+                        <div class="curve_prefix" id="custom_12">Add Custom</div>
+                        <div class="curve_prefix" id="custom_13">Add Custom</div>
+                        <div class="curve_prefix" id="custom_14">Add Custom</div>
+                        <div class="curve_prefix" id="custom_15">Add Custom</div>
+                        
+                        <div class="curve_prefix" id="custom_16">Add Custom</div>
+                        <div class="curve_prefix" id="custom_17">Add Custom</div>
+                        <div class="curve_prefix" id="custom_18">Add Custom</div>
+                        <div class="curve_prefix" id="custom_19">Add Custom</div>
+                        <div class="curve_prefix" id="custom_20">Add Custom</div>
+                        
+                        <div class="curve_prefix" id="CUR_In_Preset">In</div>
+                        <div class="curve_prefix" id="CUR_Out_Preset">Out</div>
+                        <div class="curve_prefix" id="CUR_SpeedRamp_Preset">Speedramp</div>
+                        <div class="curve_prefix" id="CUR_S_Preset">S</div>
+                        <div class="curve_prefix" id="CUR_Reset">None</div>
+                        <h3 id="CurvePreset">Curves Presets</h3>
+                    </div>
+                    <div id="liveCurves">
+                        <h3 id="LiveCurve">Instant Curve</h3>
+                        <div id="CurvePreview_Live"></div>
+                        <div id="doubleNav_live">
+                            <input id="Curve_Val_live" type="text" value="0, 0, 1, 1" readonly>
+                            <button id="CopyCurve_live">Copy</button>
+                            <button id="PasteCurve_live">Paste</button>
+                        </div>
+
+                        <button id="Apply_LiveCurve">Apply Curve</button>
+                    </div>
+                </div>
+                <div id="tab_2">
+                    <div id="tab_inside2">
+                        <div id="secnd_tab2" class="fillit_">
+                            <h2>Speed</h2>
+                            <div class="normal_underline"></div>
+
+                            <div class="splitIt">
+                                <button id="SpeedTo_100">Default</button>
+                                <button id="SpeedTo_75">75%</button>
+                                <button id="SpeedTo_50">50%</button>
+                                <button id="SpeedTo_25">25%</button>
+                            </div>
+                            
+                            <div class="splitIt">
+                                <button id="ReverseSpeed">Reverse</button>
+                                <button id="SpeedTo_150">150%</button>
+                                <button id="SpeedTo_300">300%</button>
+                                <button id="SpeedTo_500">500%</button>
+                            </div>
+                            
+                            <h2>Transform</h2>
+                            <div class="normal_underline"></div>
+
+                            <div id="splitItV2">
+                                <button id="Rotate_minus">Rotate -45&deg;</button>
+                                <button id="Rotate_plus">Rotate +45&deg;</button>
+                                <button id="CompTime_In">In</button>
+                                <button id="CompTime_Out">Out</button>
+                                <button id="FlipOnAxisX">Flip X</button>
+                                <button id="FlipOnAxisY">Flip Y</button>
+                            </div>
+                            <div class="settingsButton" id="TransformSettingsButton"></div>
+                            <div class="PopUp" id="TransformSettingsPopUp">
+                                <h2>Transform settings.</h2>
+
+                                <h3 id="transformRollStatus">Transform rotate angle: 45&deg;</h3>
+                                <div class="sliderfix">
+                                    <input type="range" id="TransformRollSlider" class="sliders" min="1" max="180" value="45" step="1" />
+                                </div>
+                            </div>
+                        </div>
+                        <div id="trd_tab2">
+                            <div id="jx1">
+                                <h2>Scale to Composion</h2>
+                                <div class="normal_underline"></div>
+                                <div id="down_nav1">
+                                    <button id="scale_to_comp1">1/1</button>
+                                    <button id="scale_to_comp2">1/2</button>
+                                    <button id="scale_to_comp4">1/4</button>
+                                    <button id="scale_to_compO">Original</button>
+                                </div>
+                            </div>
+                            <div id="jx2">
+                                <h2>General</h2>
+                                <div class="normal_underline"></div>
+                                
+                                <div id="splitItTwo">
+                                    <button id="Enable_FrameBlending">Enable Frameblending</button>
+                                    <button id="Disbale_FrameBlending">Disable Frameblending</button>
+                                    <button id="Toggle_CrossHair">Cycle Center Guide Lines</button>
+                                    
+                                    <button id="CreateNull">Null</button>
+                                    <button id="CreateCam">Camera</button>
+                                    <button id="CreateTxT">Text</button>
+                                    
+                                    <button id="PreCompButton">Pre-compose</button>
+                                    <button id="AdjustmentLayer">Adjustment Layer</button>
+                                    <button id="CreateSolid">Solid</button>
+                                </div>
+                                <div class="settingsButton" id="GeneralSettingsButton"></div>
+                                <div class="PopUp" id="GeneralSettingsPopUp">
+                                    <h2>General settings.</h2>
+                                    <div class="checkBox" id="AdjustmentLayerPrecut">Create adjustment layers for all seleced clips.</div>
+                                    <div class="checkBox" id="PreCompPrecut">Creates a PreComp for each selected layer.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab_3">
+                    <div id="tab_inside4">
+                        <nav id="EffectsShakeNav">
+                            <ul>
+                                <li id="EffButton" class="eff_active"><span>Effects</span></li>
+                                <li id="ShkButton" class="not_eff_active"><span>Shakes</span></li>
+                                <li id="OvrButton" class="not_eff_active"><span>Custom Assets</span></li>
+                            </ul>
+                        </nav>
+                        <div id="EffectTab">
+                            <div id="eff_left">
+                                <div class="effectsTabSelecteble">
+                                    <!-- Just Normal Effects -->
+                                    
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Effects</h4>
+                                        </div>                                        
+                                        <div class="normal_underline"></div>
+                                    </div>
+                                    
+                                    <div class="effect_shake_with_settings">
+                                        <button id="WarpStabilizerEffect">Warp stabilizer</button>
+                                        <div id="WarpStabilizerSidebarButton" class="eff_shk_icon"></div>
+                                    </div>
+                                    
+                                    <div class="effect_shake_with_settings">
+                                        <button id="CameraTrackerEffect">3D Camera Tracker</button>
+                                        <div id="CameraTrackerSidebarButton" class="eff_shk_icon"></div>
+                                    </div>
+                                    
+                                    <div class="effect_shake_with_settings">
+                                        <button id="ForceMotionEffect">Force Motion Blur</button>
+                                        <div id="ForceMSidebarButton" class="eff_shk_icon"></div>
+                                    </div>
+                                    
+                                    <div class="effect_shake_with_settings">
+                                        <button id="FlashEffect">Flash</button>
+                                        <div id="flashSidebarButton" class="eff_shk_icon"></div>
+                                    </div>
+
+                                    <!-- One Framer Effects -->
+
+                                    <h4 class="headerSelectbleText">One Framer</h4>
+                                    <div class="normal_underline"></div>
+
+                                    <button id="OneFrameGlitchEffect">Pixel Glitch</button>
+                                    <button id="OneFrameInvertOffset">Invert Offset</button>
+                                    
+                                    <!-- Warp Effects -->
+
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Warp</h4>
+                                            <div id="WarpSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+
+                                    <div class="a_b_split">
+                                        <button id="WarpOutEffect">In</button>
+                                        <button id="WarpInEffect">Out</button>
+                                    </div>
+
+                                    <!-- Time Warp Effects -->
+
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Time Warp</h4>
+                                            <div id="TimeWSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+                                    
+                                    <div class="a_b_split">
+                                        <button id="TimeWOutEffect">In</button>
+                                        <button id="TimeWInEffect">Out</button>
+                                    </div>
+
+                                    <!-- Time Displacement Effects -->
+
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Time Displacement</h4>
+                                            <div id="TimeDSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+
+                                    <button id="TimeDInEffect">In & Out</button>
+
+                                    <!-- Slide Effects -->
+
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Slide</h4>
+                                            <div id="SlideSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+
+                                    <div class="a_b_split">
+                                        <button id="SlideLeftOut">In</button>
+                                        <button id="SlideLeftIn">Out</button>
+                                    </div>
+
+                                    <!-- Zoom Out Effects -->
+                                    
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Zoom Out</h4>
+                                            <div id="ZoomOutSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+
+                                    <div class="a_b_split">
+                                        <button id="ZoomOutIn">In</button>
+                                        <button id="ZoomOutOut">Out</button>
+                                    </div>
+
+                                    <!-- Zoom In Effects -->
+
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Zoom In</h4>
+                                            <div id="ZoomInSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+
+                                    <div class="a_b_split">
+                                        <button id="ZoomInOut">In</button>
+                                        <button id="ZoomInIn">Out</button>
+                                    </div>
+                                    
+                                    <!-- Blur Effects -->
+
+                                    <div class="EffectScrollSplitter">
+                                        <div class="effect_shake_with_settings">
+                                            <h4 class="headerSelectbleText">Blur</h4>
+                                            <div id="BlurSetttingsButton" class="eff_shk_icon"></div>
+                                        </div>
+                                        <div class="normal_underline"></div>
+                                    </div>
+
+                                    <div class="a_b_split">
+                                        <button id="BlurOut">In</button>
+                                        <button id="BlurIn">Out</button>
+                                    </div>
+                                    
+                                    <!--
+                                    <h4 class="headerSelectbleText">More Soon..</h4>
+                                    <div class="normal_underline"></div>
+                                    <button>I</button>
+                                    <button>Don't</button>
+                                    <button>Do</button>
+                                    <button id="lastButton1">Tutorials!</button>
+                                    -->
+                                </div>
+                            </div>
+                            <div id="eff_right">
+                                <div class="videoContainer">
+                                    <video src="" id="previewWindowEffects" loop muted autoplay></video>
+                                </div>
+                                
+                                <!-- Warp Stabilizer Slide -->
+                                <div id="WarpStabilizerSideBar" class="effectwindowSideBar">
+                                    <h2>Warp stabilizer Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*No Preview available*</h3>
+                                    <h3 class="LittleNote">*Note: The tracker can still get stuck :(*</h3>
+                                    
+                                    <div class="checkBox" id="WarpStabilizer_Detail">Detailed analysis</div>
+                                    
+                                    <h3 id="WarpStabilizer_smoothness_txt">Smoothness: 50</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="WarpStabilizer_smoothness_val" class="sliders" min="1" max="250" value="50" step="1" />
+                                    </div>
+                                    
+                                    <h3>Method</h3>
+                                    <nav>
+                                        <ul id="WarpStabilizerCOMBO" class="drop_down_closed">
+                                            <li><a id="WarpStabilizerPreview" class="ComboPreview">Subspace Warp</a></li>
+                                            <li><a data-value="0">Position</a></li>
+                                            <li><a data-value="1">Position, Scale, Rotation</a></li>
+                                            <li><a data-value="2">Perspective</a></li>
+                                            <li><a data-value="3">Subspace Warp</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                                
+                                <!-- 3D Camera Tracker -->
+                                <div id="CameraTrackerSideBar" class="effectwindowSideBar">
+                                    <h2>3D Camera Tracker Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*No Preview available*</h3>
+                                    <h3 class="LittleNote">*Note: The tracker can still get stuck :(*</h3>
+                                    
+                                    <div class="checkBox" id="CameraTrack_Detail">Detailed analysis</div>
+
+                                    <h3 id="trackpointSize_txt">Track Point Size: 100%</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="trackpointSize_val" class="sliders" min="5" max="1000" value="100" step="5" />
+                                    </div>
+                                    
+                                </div>
+                                
+                                <!-- Flash Slide -->
+                                <div id="flashSideBar" class="effectwindowSideBar">
+                                    <h2>Flash Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+
+                                    <div class="checkBox" id="flashCreateAtCompTime">Create flash at current comp time</div>
+                                    <div class="checkBox" id="flashblendmode">Set blendmode to overlay</div>
+                                    
+                                    <h3 id="flashDuration_txt">Duration: 5 frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="flashDuration_val" class="sliders" min="3" max="50" value="5" step="1" />
+                                    </div>
+                                    
+                                    <h3 id="flashStrength_txt">Strenght: 100%</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="flashStrength_val" class="sliders" min="1" max="100" value="100" step="1" />
+                                    </div>
+                                </div>
+
+                                <!-- Force Motion Slide -->
+                                <div id="ForceMSideBar" class="effectwindowSideBar">
+                                    <h2>Motion Blur Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+
+                                    <h3 id="forceM_txt">Motion Blur Samples: 8</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="forceM_val" class="sliders" min="4" max="32" value="8" step="1" />
+                                    </div>
+                                </div>
+                                
+                                <!-- Transition Slide 
+                                <div id="TransitionSideBar" class="effectwindowSideBar">
+                                    <h2>Transition settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+                                    <h3 class="LittleNote">*Plus all Settings here will apply to all transitions accept "Flash" and "One Framer Glitch".*</h3>
+
+                                    <h3 id="tranLenght_txt">Transition length: 8 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="tranLenght_val" class="sliders" min="5" max="20" value="8" step="1" />
+                                    </div>                              
+                                </div>
+                                -->
+                                
+                                <!-- Warp Slide -->
+                                <div id="WarpEffSideBar" class="effectwindowSideBar">
+                                    <h2>Warp Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+                                    
+                                    <h3 id="WarpEffLenght_txt">Layer Length: 8 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="WarpEffLenght_val" class="sliders" min="5" max="20" value="8" step="1" />
+                                    </div>
+                                </div>
+                                
+                                <!-- Time Warp Slide -->
+                                <div id="TimeWEffSideBar" class="effectwindowSideBar">
+                                    <h2>Time Warp Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+                                    
+                                    <h3 id="TimeWEffLenght_txt">Layer Length: 10 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="TimeWEffLenght_val" class="sliders" min="5" max="20" value="10" step="1" />
+                                    </div>
+                                </div>
+                                
+                                <!-- Time Displacement Slide -->
+                                <div id="TimeDEffSideBar" class="effectwindowSideBar">
+                                    <h2>Time Displacement Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+                                    
+                                    <h3 id="TimeDEffLenght_txt">Layer Length: 10 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="TimeDEffLenght_val" class="sliders" min="5" max="20" value="10" step="1" />
+                                    </div>
+                                </div>
+                                
+                                <!-- Slide Slide -->
+                                <div id="SlideSideBar" class="effectwindowSideBar">
+                                    <h2>Slide Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+
+                                    <h3 id="SlideLenght_txt">Layer Length: 8 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="SlideLenght_val" class="sliders" min="5" max="20" value="8" step="1" />
+                                    </div>   
+
+                                    <h3>Transitions to the ⤵</h3>
+                                    <nav>
+                                        <ul id="TransitionSideCOMBO" class="drop_down_closed">
+                                            <li><a id="TransitionSidePreview" class="ComboPreview">Left ←</a></li>
+                                            <li><a data-value="0">Left ←</a></li>
+                                            <li><a data-value="1">Right →</a></li>
+                                            <li><a data-value="2">Top ↑</a></li>
+                                            <li><a data-value="3">Bottom ↓</a></li>
+                                        </ul>
+                                    </nav>
+                                </div>
+                                
+                                <!-- Zoom Out Slide -->
+                                <div id="ZoomOutSideBar" class="effectwindowSideBar">
+                                    <h2>Zoom Out Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+
+                                    <h3 id="ZoomOutLenght_txt">Layer Length: 8 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="ZoomOutLenght_val" class="sliders" min="5" max="20" value="8" step="1" />
+                                    </div>                            
+                                </div>
+                                
+                                <!-- Zoom In Slide -->
+                                <div id="ZoomInSideBar" class="effectwindowSideBar">
+                                    <h2>Zoom In Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+
+                                    <h3 id="ZoomInLenght_txt">Layer Length: 8 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="ZoomInLenght_val" class="sliders" min="5" max="20" value="8" step="1" />
+                                    </div>                             
+                                </div>
+                                
+                                <!-- Blur Slide -->
+                                <div id="BlurSideBar" class="effectwindowSideBar">
+                                    <h2>Blur Settings</h2>
+                                    <div class="normal_underline"></div>
+                                    <h3 class="LittleNote">*Note all changes here does not effect the Preview window!*</h3>
+                                    
+                                    <h3 id="BlurrinessLenght_txt">Blurriness: 25</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="BlurrinessLenght_val" class="sliders" min="5" max="150" value="25" step="1" />
+                                    </div>
+                                    
+                                    <h3 id="BlurLenght_txt">Layer Length: 8 Frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="BlurLenght_val" class="sliders" min="5" max="20" value="8" step="1" />
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div id="ShakeTab">
+                            <div id="shake_left">
+                                <nav id="PresetsToCustomShakes">
+                                    <ul>
+                                        <li class="eff_active" id="ShkPresetsNv"><span>Presets</span></li>
+                                        <li class="not_eff_active" id="ShkCustomNv"><span>Custom</span></li>
+                                    </ul>
+                                </nav>
+                                <div class="normal_underline"></div>
+                                <div id="clampShakes" class="effectsTabSelecteble">
+                                    <div id="CustomShake">
+                                        <button id="AddShake"></button>
+                                        <div id="Currently_underConstruction"></div>
+                                    </div>
+                                    <div id="PresetShakes">
+                                        <button id="BasicShake">Basic</button>
+                                        <button id="QuickShake">Quick</button>
+                                        <button id="WaveShakeV1">Wave</button>
+                                        <button id="WaveShakeV2">Wave V2</button>
+                                        <button id="BounceShakeV1">Bounce in</button>
+                                        <button id="BounceShakeV2">Bounce out</button>
+                                        <button id="SqueezeV1Shake">Squeeze Y</button>
+                                        <button id="SqueezeV2Shake">Squeeze X</button>
+                                        <button id="WarpShake">Warp</button>
+                                        <button id="LensShake">Lens</button>
+                                        <button id="InvertShake">Invert</button>
+                                        <button id="InvertPixleShake">Invert Pixle</button>
+                                        <button id="DarkFlickerShake">Dark flicker</button>
+                                        <button id="WhiteFlickerShake">White flicker</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div id="shake_right">
+                                <div class="videoContainer">
+                                    <video src="" id="previewWindowEffectShakes" loop muted autoplay></video>
+                                </div>
+                            </div>
+                            <div id="shake_settings">
+                                <h2>Settings</h2>
+                                <div class="normal_underline" id="0x01"></div>
+                                
+                                <div class="checkBox" id="AddFlashToAllShakes">Add Flash</div>
+                                <div class="checkBox" id="CreateAtCompTime">Create at Comp time</div>
+                                
+                                <h3 id="ShakeSpeedLength_txt">Speed: 100% (Default)</h3>
+                                <div class="sliderfix" id="0x02">
+                                    <input type="range" id="ShakeSpeedLength_val" class="sliders" min="20" max="200" value="100" step="5" />
+                                </div>
+
+                                <h3 id="ShakeStrength_txt">Strenght: 100% (Default)</h3>
+                                <div class="sliderfix" id="0x03">
+                                    <input type="range" id="ShakeStrength_val" class="sliders" min="5" max="150" value="100" step="5" />
+                                </div>
+                                
+                                <div class="settingsButtonFlashed" id="FlashSettingsButton"></div>
+                                
+                                <div class="PopUp" id="FlashSettingsPopUp">
+                                    <h2>Flash Settings</h2>
+                                    <div class="checkBox" id="Shakeflashblendmode">Set blendmode to overlay</div>
+                                    
+                                    <h3 id="shkflashDuration_txt">Duration: 5 frames</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="shkflashDuration_val" class="sliders" min="1" max="15" value="5" step="1" />
+                                    </div>
+                                    
+                                    <h3 id="shkflashStrength_txt">Strenght: 100%</h3>
+                                    <div class="sliderfix">
+                                        <input type="range" id="shkflashStrength_val" class="sliders" min="1" max="100" value="100" step="1" />
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!--<div id="Currently_underConstruction"></div>-->
+                        </div>
+                        <div id="OverlaysTab">
+                            <h1 id="OverlayHeadText">Custom Assets Loader</h1>
+                            <div class="normal_underline" id="assetsLine"></div>
+                            <div id="AssetesNavSplitter">
+                                <button id="minusPage"><</button>
+                                <input id="AssetSearch" type="text" value="" maxlength="420" placeholder="Search for an Asset">
+                                <button id="plusPage">></button>
+                            </div>
+                            <div id="displayOverlays"></div>
+                            <div id="splitItinTwoTwo">
+                                <h1 id="LittleAssetText">Open Folder 📁</h1>
+                                <h1 id="HowmanyAssetText">Page: 0/0</h1>
+                            </div>
+                            <div class="settingsButton" id="AssetsSettingsButton"></div>
+                            <div class="FavOnlyButton" id="AssetsFavOnlyButton"></div>
+                            <div class="reloadButton" id="AssetsReloadButton"></div>
+                            <div class="infoButton" id="AssetsInfoButton"></div>
+                            <div class="PopUp" id="AssetsSettingsPopUp">
+                                <h2>Filter by</h2>
+                                <div class="checkBox" id="AssetsFilterVideo">Videos</div>
+                                <div class="checkBox" id="AssetsFilterPictures">Pictures</div>
+                                <div class="checkBox" id="AssetsFilterSound">Sounds</div>
+                            </div>
+                            <div class="PopUp" id="AssetInfoPopUp">
+                                <h2>Supported Files.</h2>
+                                <div class="normal_underline"></div>
+                                <h2>mp4, mov, avi</h2>
+                                <h2>png, webp, jpg, gif</h2>
+                                <h2>mp3, wav</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="tab_4">
+                    <div id="tab_inside4">
+                        <div id="tab4_1">
+                            <h2>Layer color</h2>
+                            <div class="normal_underline"></div>
+                            
+                            <h3>Pre-compose</h3>
+                            <nav id="combo1">
+                                <ul id="PreCompCOMBO" class="drop_down_closed">
+                                    <li><a id="PreCompPreview" class="ComboPreview">None</a></li>
+                                    <li><a data-value="0">None</a></li>
+                                    <li><a data-value="1">Red</a></li>
+                                    <li><a data-value="2">Yellow</a></li>
+                                    <li><a data-value="3">Aqua</a></li>
+                                    <li><a data-value="4">Pink</a></li>
+                                    <li><a data-value="5">Lavender</a></li>
+                                    <li><a data-value="6">Peach</a></li>
+                                    <li><a data-value="7">Sea foam</a></li>
+                                    <li><a data-value="8">Blue (Default)</a></li>
+                                    <li><a data-value="9">Green</a></li>
+                                    <li><a data-value="10">Purple</a></li>
+                                    <li><a data-value="11">Orange</a></li>
+                                    <li><a data-value="12">Brown</a></li>
+                                    <li><a data-value="13">Fuchsia</a></li>
+                                    <li><a data-value="14">Cyan</a></li>
+                                    <li><a data-value="15">Standstone</a></li>
+                                    <li><a data-value="16">Dark green</a></li>
+                                </ul>
+                            </nav>
+
+                            <h3>Adjustment Layer</h3>
+                            <nav>
+                                <ul id="AjustmentCOMBO" class="drop_down_closed">
+                                    <li><a id="AdjustPreview" class="ComboPreview">None</a></li>
+                                    <li><a data-value="0">None</a></li>
+                                    <li><a data-value="1">Red</a></li>
+                                    <li><a data-value="2">Yellow</a></li>
+                                    <li><a data-value="3">Aqua</a></li>
+                                    <li><a data-value="4">Pink</a></li>
+                                    <li><a data-value="5">Lavender</a></li>
+                                    <li><a data-value="6">Peach</a></li>
+                                    <li><a data-value="7">Sea foam</a></li>
+                                    <li><a data-value="8">Blue (Default)</a></li>
+                                    <li><a data-value="9">Green</a></li>
+                                    <li><a data-value="10">Purple</a></li>
+                                    <li><a data-value="11">Orange</a></li>
+                                    <li><a data-value="12">Brown</a></li>
+                                    <li><a data-value="13">Fuchsia</a></li>
+                                    <li><a data-value="14">Cyan</a></li>
+                                    <li><a data-value="15">Standstone</a></li>
+                                    <li><a data-value="16">Dark green</a></li>
+                                </ul>
+                            </nav>
+
+                            <h3>Flash</h3>
+                            <nav>
+                                <ul id="FlashCOMBO" class="drop_down_closed">
+                                    <li><a id="FlashPreview" class="ComboPreview">None</a></li>
+                                    <li><a data-value="0">None</a></li>
+                                    <li><a data-value="1">Red</a></li>
+                                    <li><a data-value="2">Yellow</a></li>
+                                    <li><a data-value="3">Aqua</a></li>
+                                    <li><a data-value="4">Pink</a></li>
+                                    <li><a data-value="5">Lavender (Default)</a></li>
+                                    <li><a data-value="6">Peach</a></li>
+                                    <li><a data-value="7">Sea foam</a></li>
+                                    <li><a data-value="8">Blue</a></li>
+                                    <li><a data-value="9">Green</a></li>
+                                    <li><a data-value="10">Purple</a></li>
+                                    <li><a data-value="11">Orange</a></li>
+                                    <li><a data-value="12">Brown</a></li>
+                                    <li><a data-value="13">Fuchsia</a></li>
+                                    <li><a data-value="14">Cyan</a></li>
+                                    <li><a data-value="15">Standstone</a></li>
+                                    <li><a data-value="16">Dark green</a></li>
+                                </ul>
+                            </nav>
+                            
+                            <h3>Shakes</h3>
+                            <nav>
+                                <ul id="ShakesCOMBO" class="drop_down_closed">
+                                    <li><a id="ShakesPreview" class="ComboPreview">None</a></li>
+                                    <li><a data-value="0">None</a></li>
+                                    <li><a data-value="1">Red</a></li>
+                                    <li><a data-value="2">Yellow</a></li>
+                                    <li><a data-value="3">Aqua</a></li>
+                                    <li><a data-value="4">Pink</a></li>
+                                    <li><a data-value="5">Lavender</a></li>
+                                    <li><a data-value="6">Peach</a></li>
+                                    <li><a data-value="7">Sea foam</a></li>
+                                    <li><a data-value="8">Blue</a></li>
+                                    <li><a data-value="9">Green</a></li>
+                                    <li><a data-value="10">Purple</a></li>
+                                    <li><a data-value="11">Orange (Default)</a></li>
+                                    <li><a data-value="12">Brown</a></li>
+                                    <li><a data-value="13">Fuchsia</a></li>
+                                    <li><a data-value="14">Cyan</a></li>
+                                    <li><a data-value="15">Standstone</a></li>
+                                    <li><a data-value="16">Dark green</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                        <div id="tab4_2">
+                            <h2>Ui Settings</h2>
+                            <div class="normal_underline"></div>
+                            
+                            <button id="OpenDashBordVar">Open Dashboard</button>
+
+                            <h3 id="sliderStatusHue">Hue shift: 0</h3>
+                            <div class="sliderfix">
+                                <input type="range" id="colorSlider" class="sliders" min="0" max="360" value="0" step="1" />
+                            </div>
+                            
+                            <div class="checkBox" id="EnableRGBMode">Enable RGB mode</div>
+
+                            <h3 id="sliderStatusRGB">RGB Update every: 100ms</h3>
+                            <div class="sliderfix">
+                                <input type="range" id="rgbSlider" class="sliders" min="10" max="1000" value="100" step="10" />
+                            </div>
+
+                            <div class="checkBox" id="DisableAnimationsNav">Disable all icon animations</div>
+                            
+                            <h3 id="AnimSpeed_txt">Animation Speed: 175ms (Default)</h3>
+                            <div class="sliderfix">
+                                <input type="range" id="AnimSpeed_val" class="sliders" min="0" max="300" value="175" step="5" />
+                            </div>
+                            <!-- <button id="DebugThings">DEBUGGER</button> -->
+                        </div>
+                        <div id="tab4_3">
+                            <h2>About</h2>
+                            <div class="normal_underline"></div>
+                            
+                            <h3>Made & Developed by <span>JryMedia ©</span></h3>
+                            <h3>Version: <span id="CurrVersion"></span></h3>
+                            <h3 id="LMAO">"JerryFlow V2"</h3>
+                            <div class="br_plus"></div>
+                            <h3><span>Credits:</span> Openiris, RJXspeed, Danny.aep, Kaden Creative, Paul, Hellrotgarage, Camicees, Dmooremedia, Rohhse.tm, Sxnr</h3>
+
+                            <div id="branding">
+                                <div id="JryMediaLogo"></div>
+                                <div id="ComplexityLogo"></div>
+                                <div id="DiscordLogo"></div>
+                                <button id="Howtousethis">How to use</button>
+                            </div>
+                        </div>
+                        <div id="tab4_4">
+                            <h2>After Effects</h2>
+                            <div class="normal_underline"></div>
+                            <button id="GETMETFOUTHERE">RAGE QUIT</button>
+                            <button id="emergencyRestart">Restart (or press F5)</button>
+                            <button id="ClearDiskcache">Clear disk cache</button>
+                            <h3 id="getAfterEffectesDelay">Delay: NaN</h3>
+                            <h3 id="getAfterEffectesFrames">FPS: NaN</h3>
+                            <h3 id="getAfterEffectesMinAndMaxFrames">Min: NaN</h3>
+                            <h3 id="getJerryFlowUsage">JerryFlow's Max RAM usage: NaNMB</h3>
+                            <div class="PopUp" id="PurgeCacheSettingsPopUp">
+                                <h3 class="LittleNote">*! This will actually close AE !*</h3>
+                                <button id="dontPurge">Wait nvm let me stay</button>
+                                <button id="PurgeIt">Get me out right now!</button>
+                            </div>
+                            <div class="PopUp" id="DiscordPopUp">
+                                <h3 class="LittleNote">Discord link</h3>
+                                <input type="text" id="copyNewDiscordLink" readonly value="https://jry-media.store/products/jerryflow-v2">
+                                <h4 class="LittleNote">Click link to copy.</h4>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <div id="dashboard">
+            <script language="javascript">
+                document.write(unescape('%3C%68%31%3E%44%61%73%68%62%6F%61%72%64%3C%2F%68%31%3E%0A%3C%64%69%76%20%63%6C%61%73%73%3D%22%6E%6F%72%6D%61%6C%5F%75%6E%64%65%72%6C%69%6E%65%22%20%69%64%3D%22%30%78%32%32%32%32%22%3E%3C%2F%64%69%76%3E%0A%3C%68%32%20%69%64%3D%22%44%61%73%68%55%73%65%72%22%3E%55%73%65%72%3A%20%52%65%73%6F%75%72%63%65%20%26%20%52%6F%6F%6B%69%65%3C%2F%68%32%3E%0A%3C%68%32%20%69%64%3D%22%44%61%73%68%4D%61%69%6C%22%3E%45%2D%4D%61%69%6C%3A%20%47%79%6E%40%52%26%52%3C%2F%68%32%3E%0A%3C%68%32%3E%53%74%61%74%75%73%3A%20%3C%73%70%61%6E%20%69%64%3D%22%43%75%72%72%65%6E%74%53%74%61%74%65%22%20%63%6C%61%73%73%3D%22%73%74%61%74%65%4F%4E%4C%49%4E%45%22%3E%43%52%41%43%4B%45%44%3C%2F%73%70%61%6E%3E%3C%2F%68%32%3E%0A%3C%68%31%3E%4E%65%77%73%3C%2F%68%31%3E%0A%3C%64%69%76%20%63%6C%61%73%73%3D%22%6E%6F%72%6D%61%6C%5F%75%6E%64%65%72%6C%69%6E%65%22%20%69%64%3D%22%30%78%31%31%31%31%22%3E%3C%2F%64%69%76%3E%0A%3C%64%69%76%20%69%64%3D%22%75%64%4C%6F%67%73%22%3E%0A%20%20%20%20%3C%70%20%69%64%3D%22%55%70%64%61%74%65%4C%6F%67%22%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%78%6E%61%73%6A%66%6E%38%22%3E%54%68%65%72%65%20%69%73%20%61%20%6E%65%77%20%76%65%72%73%69%6F%6E%20%6F%66%20%4A%65%72%72%79%46%6C%6F%77%2E%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%44%6F%77%6E%6C%6F%61%64%20%69%74%20%6E%6F%77%20%3A%29%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%59%6F%75%20%63%61%6E%20%67%65%74%20%74%68%65%20%6E%65%77%20%76%65%72%73%69%6F%6E%20%6F%6E%20%74%68%65%20%64%69%73%63%6F%72%64%20%6F%72%20%6F%6E%20%74%68%65%20%77%65%62%73%69%74%65%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%3C%61%20%69%64%3D%22%61%73%6A%66%6E%61%73%6A%64%66%64%62%66%22%3E%43%6C%69%63%6B%20%74%68%65%20%74%65%78%74%20%74%6F%20%63%6F%70%79%20%74%68%65%20%6C%69%6E%6B%20%28%44%6F%77%6E%6C%6F%61%64%29%3C%2F%61%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%43%6F%70%79%44%69%73%63%6F%72%64%54%77%6F%22%3E%44%69%73%63%6F%72%64%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%43%6F%70%79%44%6F%77%6E%6C%6F%61%64%4C%69%6E%6B%54%77%6F%22%3E%57%65%62%73%69%74%65%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%3C%2F%70%3E%0A%20%20%20%20%3C%70%20%63%6C%61%73%73%3D%22%6C%6F%67%43%6C%61%73%73%43%68%69%6C%64%22%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%3E%32%30%2F%30%36%2F%32%30%32%34%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%41%64%64%20%62%65%74%74%65%72%20%74%6F%6F%6C%73%20%74%6F%20%68%65%6C%70%20%70%65%6F%70%6C%65%20%77%69%74%68%20%74%68%65%69%72%20%6C%6F%67%69%6E%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%54%6F%67%67%6C%65%20%76%69%73%69%62%69%6C%69%74%79%20%66%6F%72%20%6C%6F%67%69%6E%20%26%20%72%65%67%69%73%74%65%72%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%63%6F%72%65%20%73%74%61%62%69%6C%69%74%79%2E%0A%20%20%20%20%3C%2F%70%3E%0A%20%20%20%20%3C%70%20%63%6C%61%73%73%3D%22%6C%6F%67%43%6C%61%73%73%43%68%69%6C%64%22%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%3E%31%35%2F%30%36%2F%32%30%32%34%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%48%57%49%44%20%6C%6F%67%69%6E%20%62%75%67%2E%20%3C%73%70%61%6E%3E%28%43%72%65%64%69%74%73%20%74%6F%20%52%4A%58%73%70%65%65%64%29%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%3C%2F%70%3E%0A%20%20%20%20%3C%70%20%63%6C%61%73%73%3D%22%6C%6F%67%43%6C%61%73%73%43%68%69%6C%64%22%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%3E%31%34%2F%30%36%2F%32%30%32%34%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%62%72%6F%6B%65%6E%20%6D%61%63%20%6C%6F%67%69%6E%2E%0A%20%20%20%20%3C%2F%70%3E%0A%20%20%20%20%3C%70%20%63%6C%61%73%73%3D%22%6C%6F%67%43%6C%61%73%73%43%68%69%6C%64%22%3E%0A%20%20%20%20%20%20%20%20%3C%73%70%61%6E%3E%30%39%2F%30%36%2F%32%30%32%34%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%62%72%6F%6B%65%6E%20%63%6F%6E%66%69%67%20%66%69%6C%65%73%20%77%68%69%6C%65%20%73%61%76%69%6E%67%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%61%20%66%65%77%20%69%73%73%75%65%73%20%77%69%74%68%20%74%68%65%20%68%75%65%20%63%6F%6C%6F%72%20%73%65%74%74%69%6E%67%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%62%72%6F%6B%65%6E%20%64%69%73%63%6F%72%64%20%63%6F%70%79%20%62%75%74%74%6F%6E%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%46%69%78%65%64%20%66%69%6C%65%73%20%77%68%69%6C%65%20%66%69%72%73%74%20%73%74%61%72%74%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%41%64%64%65%64%20%62%6C%75%72%20%65%66%66%65%63%74%2E%0A%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%2D%20%53%6F%6D%65%20%6D%69%73%73%69%6E%67%20%70%72%65%76%69%65%77%73%2E%0A%20%20%20%20%3C%2F%70%3E%0A%3C%2F%64%69%76%3E%0A'));
+            </script>
+        </div>
+        <script language="javascript">
+            document.write(unescape('%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%4F%66%66%6C%69%6E%65%53%63%72%65%65%6E%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%3E%30%20%3C%73%70%61%6E%3E%4F%66%66%6C%69%6E%65%3C%2F%73%70%61%6E%3E%20%4C%6F%67%69%6E%73%20%6C%65%66%74%2C%3C%62%72%3E%43%6F%6E%6E%65%63%74%20%74%6F%20%74%68%65%20%49%6E%74%65%72%6E%65%74%20%74%6F%20%73%65%74%20%74%68%65%6D%20%74%6F%20%31%30%20%61%67%61%69%6E%2E%3C%2F%68%31%3E%0A%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%63%75%73%74%6F%6D%4C%6F%67%4D%65%73%73%61%67%65%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%43%65%6E%74%65%72%4C%6F%67%4D%73%67%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%20%69%64%3D%22%48%65%61%64%65%72%4D%53%47%22%3E%3C%2F%68%31%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%4C%4D%46%41%4F%22%3E%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%42%6F%64%79%4D%53%47%22%3E%3C%2F%68%32%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%53%75%70%70%6F%72%74%49%6E%66%6F%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%53%75%70%70%6F%72%74%31%22%3E%3C%2F%68%32%3E%3C%73%70%61%6E%20%69%64%3D%22%53%75%70%70%6F%72%74%32%22%3E%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%53%75%70%70%6F%72%74%49%6E%66%6F%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%53%75%70%70%6F%72%74%33%22%3E%3C%2F%68%32%3E%3C%73%70%61%6E%20%69%64%3D%22%53%75%70%70%6F%72%74%34%22%3E%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%42%6F%64%79%4D%53%47%32%22%3E%3C%2F%68%32%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%4D%61%78%44%65%76%69%63%65%4C%69%6D%69%74%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%43%65%6E%74%65%72%55%70%64%61%74%65%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%3E%54%68%65%20%61%63%63%6F%75%6E%74%20%68%61%73%20%72%65%61%63%68%65%64%20%74%68%65%20%6D%61%78%20%64%65%76%69%63%65%20%6C%69%6D%69%74%2E%3C%2F%68%31%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%63%6F%6E%74%65%63%74%53%75%70%70%6F%72%74%22%3E%50%6C%65%61%73%65%20%63%6F%6E%74%61%63%74%20%74%68%65%20%73%75%70%70%6F%72%74%20%66%6F%72%20%6D%6F%72%65%20%69%6E%66%6F%2E%3C%2F%68%32%3E%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%43%6F%70%79%44%69%73%63%6F%72%64%54%68%72%65%65%22%3E%44%69%73%63%6F%72%64%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%43%6F%70%79%44%6F%77%6E%6C%6F%61%64%4C%69%6E%6B%54%68%72%65%65%22%3E%57%65%62%73%69%74%65%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%70%20%69%64%3D%22%61%73%6E%66%75%61%73%64%65%64%75%73%67%62%22%3E%43%6C%69%63%6B%20%74%68%65%20%74%65%78%74%20%74%6F%20%63%6F%70%79%20%74%68%65%20%6C%69%6E%6B%3C%2F%70%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%4E%65%77%56%65%72%73%69%6F%6E%52%65%6C%65%61%73%65%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%43%65%6E%74%65%72%55%70%64%61%74%65%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%3E%50%6C%65%61%73%65%20%75%70%64%61%74%65%20%79%6F%75%72%20%4A%65%72%72%79%66%6C%6F%77%20%74%6F%20%74%68%65%20%6C%61%74%65%73%74%20%76%65%72%73%69%6F%6E%2E%3C%2F%68%31%3E%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%43%6F%70%79%44%69%73%63%6F%72%64%54%68%72%65%65%22%3E%44%69%73%63%6F%72%64%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%62%72%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%73%70%61%6E%20%69%64%3D%22%43%6F%70%79%44%6F%77%6E%6C%6F%61%64%4C%69%6E%6B%54%68%72%65%65%22%3E%57%65%62%73%69%74%65%3C%2F%73%70%61%6E%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%70%20%69%64%3D%22%61%73%6E%66%75%61%73%64%65%64%75%73%67%62%22%3E%43%6C%69%63%6B%20%74%68%65%20%74%65%78%74%20%74%6F%20%63%6F%70%79%20%74%68%65%20%6C%69%6E%6B%20%28%44%6F%77%6E%6C%6F%61%64%29%3C%2F%70%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%6D%69%6E%69%67%61%6D%65%5F%6F%6E%65%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%63%6C%6F%73%69%6E%67%62%75%74%74%6F%6E%22%20%69%64%3D%22%63%6C%6F%73%65%4D%69%6E%69%47%61%6D%65%22%3E%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%46%6C%61%70%70%79%4A%65%72%72%79%54%69%74%6C%65%22%3E%46%6C%61%70%70%79%20%4A%65%72%72%79%20%7C%20%56%65%72%73%69%6F%6E%20%31%2E%30%2E%30%3C%2F%68%32%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%32%20%69%64%3D%22%46%6C%61%70%70%79%4A%65%72%72%79%46%50%53%22%3E%46%50%53%3A%20%30%3C%2F%68%32%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%76%6F%6C%75%6D%65%62%61%72%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%20%69%64%3D%22%67%61%6D%65%56%6F%6C%5F%74%78%74%22%3E%47%61%6D%65%20%76%6F%6C%75%6D%65%3A%20%33%30%25%3C%2F%68%31%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%73%6C%69%64%65%72%66%69%78%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%69%6E%70%75%74%20%74%79%70%65%3D%22%72%61%6E%67%65%22%20%69%64%3D%22%67%61%6D%65%56%6F%6C%5F%76%61%72%22%20%63%6C%61%73%73%3D%22%73%6C%69%64%65%72%73%22%20%6D%69%6E%3D%22%30%22%20%6D%61%78%3D%22%31%30%30%22%20%76%61%6C%75%65%3D%22%33%30%22%20%73%74%65%70%3D%22%31%22%20%2F%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%46%6C%61%70%70%79%4A%22%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%69%64%3D%22%66%6C%61%70%70%79%4A%65%72%72%79%42%47%22%3E%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%64%69%76%20%63%6C%61%73%73%3D%22%62%69%72%64%63%22%20%69%64%3D%22%62%69%72%64%22%3E%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%20%69%64%3D%22%66%6C%61%70%70%79%4A%65%72%72%79%53%63%6F%72%65%22%3E%53%63%6F%72%65%20%2D%3E%20%30%3C%2F%68%31%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%3C%68%31%20%69%64%3D%22%6C%69%74%74%6C%65%5F%69%6E%66%6F%22%3E%4C%65%66%74%20%6F%72%20%52%69%67%68%74%20%63%6C%69%63%6B%20%74%6F%20%70%6C%61%79%20%3A%44%3C%2F%68%31%3E%0A%20%20%20%20%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E%0A%20%20%20%20%20%20%20%20%3C%2F%64%69%76%3E'));
+        </script>
+        <!--
+            <div id="minigame_two">
+                <div id="gameSplit">
+                    <div id="gameFild">
+                        <div id="gameStatsLive">
+                            <h2 id="currentNugget">0 Nuggies</h2>
+                            <h2 id="currentNuggiesPS">0 Nuggies per second</h2>
+                        </div>
+                        <div id="theActualNugget">
+                            <div id="ShineRight"></div>
+                            <div id="Nugget"></div>
+                        </div>
+                    </div>
+                    <div class="panelVertical" id="gameSplitPannel"></div>
+                    <div id="gameStore">
+                        <div id="InfoRow">
+                            <div id="upgradesIcon"></div>
+                            <h1 class="C_CurrentTab" id="UpgradeTab">Upgrades</h1>
+                            <div id="shopIcon"></div>
+                            <h1  id="ShopTab">Shop</h1>
+                            <div id="NuggetclickerClose"></div>
+                        </div>
+                        
+                        <div class="panelHorizontal" id="upgradTop"></div>
+                        !-- Dino Freezer --
+                        <div class="nuggetButtonStyle" id="nuggetUpgradeFreezerBT">
+                            <div class="upgradeIcon" id="freezerIcon"></div>
+                            <div class="currentState">
+                                <div class="upgradePriceSplit">
+                                    <h2 class="upgradeTitle" id="unlockFreezer">???</h2>
+                                    <div class="littleUpgradeIcon"></div>
+                                    <h2 class="upgradePrice" id="nuggetUpgradeFreezerPRICE">15</h2>
+                                </div>
+                            </div>
+                            <h2 class="upgradeCouter" id="nuggetUpgradeFreezerCOUNT">0</h2>
+                        </div>
+                        !-- Jurassic Bites --
+                        <div class="nuggetButtonStyle" id="nuggetUpgradeMCDinoBT">
+                            <div class="upgradeIcon" id="MCDinoIcon"></div>
+                            <div class="currentState">
+                                <div class="upgradePriceSplit">
+                                    <h2 class="upgradeTitle" id="unlockJurassicBites">???</h2>
+                                    <div class="littleUpgradeIcon"></div>
+                                    <h2 class="upgradePrice" id="nuggetUpgradeJurassicBitesPRICE">100</h2>
+                                </div>
+                            </div>
+                            <h2 class="upgradeCouter" id="nuggetUpgradeJurassicBitesCOUNT">0</h2>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        -->
+        <div id="HowToUseJerryFlowV2" class="4tjushde8gs9tghgt">
+            <div class="closingbutton" id="closeHowTo"></div>
+            <h1>How to use</h1>
+            
+            <div class="howtobg" id="curveSectionTab">
+                <h2>Curves</h2>
+                <div class="normal_underlineHowToSec" id="line0001"></div>
+                <div id="OpenCloseCurveSection"></div>
+                <div class="doubleHowToSec">
+                    <video loop muted autoplay id="HowToUseVideo1"></video>
+                    <div class="howtotextlayer" id="txt0000">
+                        <p class="ExtraBold">Curve Presets</p>
+                        <p>• You have <span>5 preset</span> curves and 20 custom slots.</p>
+                        <p>• Click on the + to add <span>new curves</span>.</p>
+                        <p>• Right click existing curves to <span>edit</span> or <span>remove</span> them.</p>
+                        <p>• If you Left click while you have keyframes selected, you can <span>apply</span> the current curve.</p>
+                    </div>
+                    <div class="howtotextlayer" id="txt0001">
+                        <p class="ExtraBold">Instant Curve</p>
+                        <p>• This tab can be accessed by just <span>rightclicking</span> the curve navigation icon.</p>
+                        <p>• Make your curve and <span>apply</span> it directly to keyframes.</p>
+                    </div>
+                    <video loop muted autoplay id="HowToUseVideo2" class="HowTorightVideo"></video>
+                </div>
+            </div>
+            
+            <div class="howtobg" id="mainSectionTab">
+                <h2>Main</h2>
+                <div class="normal_underlineHowToSec" id="line0002"></div>
+                <div id="OpenCloseMainSection"></div>
+                <div class="doubleHowToSec">
+                    <video id="HowToUseVideo3" loop muted autoplay></video>
+                    <div id="txt0005">
+                        <p>• <span>Speed:</span> Changes the Speed of the selected Layer.</p>
+                        <p>• <span>Transform:</span> Changes Rotation, Flip side or or the origin in the Timeline of the selected Layer.</p>
+                        <p>• <span>Scale to comp:</span> Sets the scale of the selected clips to the Composition.</p>
+                        <p>• <span>Frameblending:</span> Turns Frameblending on/off for the whole Project.</p>
+                    </div>
+                    <div id="txt0006">
+                        <p>• <span>Guide Lines:</span> Tap it once to add a crosshair at the center of your Preview. Tap twice to overlay a grid. Pressing it a third time removes the overlay. Note: Ensure the 'guidelines' option is enabled under 'views' to make them visible.</p>
+                    </div>
+                    <div id="txt0007">
+                        <p>• <span>Null, Camera, Text, Adjustment Layer, Solid:</span> Adds a precut (Null, Camera, Text, Adjustment Layer, Solid) over the selected Layer or if no layer is selected on top of the Composition</p>
+                        <p>• <span>Pre-compose:</span> Pre-composes all selected clips.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="howtobg" id="effectSectionTab">
+                <h2>Effects</h2>
+                <div class="normal_underline" id="line0003"></div>
+                <div id="OpenCloseEffectSection"></div>
+                <div class="doubleHowToSec">
+                    <video id="HowToUseVideo4" loop muted autoplay></video>
+                    <div id="txt0002">
+                        <p>• Hover over a button to see <span>a preview</span> of the Effect/Shake on the right panel.</p>
+                    </div>
+                    <div id="txt0003">
+                        <p>• Click on the little <span>"gear" Icon</span> to open the Settings tab for the <span>current Effect</span> you're on.</p>
+                        <p>• For the <span>shake presets</span> you can adjust the settings right on the bottom where it says <span>"Settings"</span>.</p>
+                    </div>
+                    <video id="HowToUseVideo5" loop muted autoplay class="HowTorightVideo"></video>
+                    <video id="HowToUseVideo6" loop muted autoplay></video>
+                    <div id="txt0004">
+                        <p>• Use the "in" button to <span>start</span> the transition and the "out" button to <span>end</span> the transition</p>
+                    </div>
+                    <div>
+                        <p>• Just put ur assets in the <span>"\Documents\JerryFlow\Assets"</span> folder and reload. You can also click the text on the <span>bottom left</span> to open the folder. (Open Folder 📁)</p>
+                        <p>• With <span>left click</span> you can add the asset into ur timeline. With a <span>right click</span> you can add or remove it as favourite.</p>
+                        <p>• To <span>navigate</span> just scroll with your mouse. Scroll <span>down</span> goes right, scroll up goes <span>left</span></p>
+                    </div>
+                    <video id="HowToUseVideo7" loop muted autoplay class="HowTorightVideo" id="previewvideo7"></video>
+                </div>
+            </div>
+            
+            <div class="howtobg" id="settingsSectionTab">
+                <h2>Settings</h2>
+                <div class="normal_underline" id="line0004"></div>
+                <div id="OpenCloseSettingsSection"></div>
+                <div class="doubleHowToSec">
+                    <video id="HowToUseVideo8" loop muted autoplay></video>
+                    <div id="txt0008">
+                        <p>• Set the <span>color</span> of your layers that JerryFlow creates</p>
+                        <p>• You can change the <span>hue</span> of the whole UI or set it to <span>RGB</span> if you want.</p>
+                        <p>• If you find the <span>Icon-animations</span> a bit to distracting, you can Disable them.</p>
+                        <p>• Customize the UI Animation speed from <span>0ms to 300ms</span>.</p>
+                        <p>• Or just <span>RAGE QUIT</span>.</p>
+                    </div>
+                    <!--
+                    <p>• Set the color of your layers that JerryFlow creates</p>
+                    <p>• You can change the Hue of the whole UI or set it to RGB if you want.</p>
+                    <p>• If you find the Icon-animations a bit to distracting, you can Disable them.</p>
+                    <p>• Customize the UI Animation speed or disable it.</p>
+                    <p>• In the After Effects tab you have current info on the delay, min & max FPS of After Effects and the current ram usage of JerryFlow.</p>
+                    <p>• If you are Mad because stuff is not working as it should you, can just press the <span>RAGE QUIT</span> Button and it will take all your pain away, and it will closes After Effects for you.</p>
+                    -->
+                </div>
+            </div>
+        </div>
+        <audio id="scoreSound" src="resources/gamesfx/PlusScore.mp3" type="audio/mp3"></audio>
+        <audio id="scoreSound2" src="resources/gamesfx/PlusScore2.mp3" type="audio/mp3"></audio>
+        <audio id="upwhoosh" src="resources/gamesfx/UpSound.mp3" type="audio/mp3"></audio>
+        <audio id="bonkSound" src="resources/gamesfx/Bonk.mp3" type="audio/mp3"></audio>
+        <div id="notification">
+            <h1 id="theNotification">Bruh</h1>
+        </div>
+        <div id="dinoNotification">
+            <div id="dinoIcon"></div>
+            <div id="saveFile"></div>
+        </div>
+    </body>
+</html>
